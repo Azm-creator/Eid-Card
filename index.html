@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Eid Card</title>
+
+<style>
+body {
+  text-align:center;
+  font-family: Arial;
+  background:#f3f3f3;
+}
+
+input, select, button {
+  padding:12px;
+  margin:10px;
+  width:260px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+button {
+  background:#4b2c82;
+  color:#fff;
+  border:none;
+}
+
+canvas {
+  margin-top:20px;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>اكتب اسمك واختر التصميم</h2>
+
+<input type="text" id="name" placeholder="الاسم">
+<br>
+
+<select id="design">
+  <option value="card1.jpg">تصميم 1</option>
+  <option value="card2.jpg">تصميم 2</option>
+  <option value="card3.jpg">تصميم 3</option>
+</select>
+
+<br>
+
+<button onclick="generate()">تحميل البطاقة</button>
+
+<br>
+
+<canvas id="canvas" width="800" height="800"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function generate(){
+  const name = document.getElementById("name").value;
+  const selected = document.getElementById("design").value;
+
+  const image = new Image();
+  image.src = selected;
+
+  image.onload = function() {
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    ctx.font = "bold 40px Arial";
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+
+    ctx.fillText(name, canvas.width/2, 700);
+
+    const link = document.createElement('a');
+    link.download = 'eid-card.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  }
+}
+</script>
+
+</body>
+</html>
